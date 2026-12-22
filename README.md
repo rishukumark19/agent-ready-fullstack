@@ -123,6 +123,14 @@ Why `AGENTS.md` stays **162 lines** (`< 200`): AI agents follow fewer rules when
 | [templates/config/](project-kit/ai-docs/templates/config/) | Tested SQL starters (`tenant-contract.sql`, `billing-inbox-outbox.sql`, `rls-policies.sql`), pgTAP, hardened GitHub Actions & security headers |
 | [COVERAGE-MAP.md](COVERAGE-MAP.md) · [CHANGELOG.md](CHANGELOG.md) | Gap audit, risk matrix, v2.2/v3.0 roadmap & release history |
 
+### Switching Between AI Tools (Built-In Sync)
+
+Use Antigravity, Codex, OpenCode, Claude Code, Cursor, and Copilot on the **same repo** without losing context — memory lives in `ai-docs/project/` (`PROGRESS.md`, `TASKS.md`, `DECISIONS.md`), not in chat history:
+
+1. **Before switching tools:** run **Prompt #25** (*End of session handoff*) in [prompt-library.md](project-kit/ai-docs/prompts/prompt-library.md) — updates `PROGRESS.md` & `TASKS.md` and commits on your branch.
+2. **In the next tool:** run **Prompt #2** (*Continue where the last session stopped*) — reads project state and picks up right where you left off.
+3. **Rule:** Never let two tools edit the same folder at the same time (or use separate Git branches/worktrees). Push your task branch to GitHub to back up or switch machines.
+
 ---
 
 ## Site-Type Blueprints
