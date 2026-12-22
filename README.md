@@ -90,7 +90,7 @@ Then output ONE clean, copy-paste starter prompt inside a single code block that
 Copy the .md files from ai-docs/templates/ into ai-docs/project/.
 Then read AGENTS.md and ai-docs/PLAYBOOK.md, and start at Phase 0. Do not write app code until I approve Gates 0, 1 and 2."
 
-End the generated prompt by asking the AI to run the matching blueprint and checklists, ask all Phase 0 discovery questions in one batch with sensible defaults, and explain what each gate will look like.
+End the generated prompt by asking the AI to run the matching blueprint and checklists, ask Phase 0 discovery questions in short readable rounds (8–10 max per round, blank line between each, sensible defaults), and explain what each gate will look like.
 Keep the generated prompt crisp and scannable (bulleted, no fluff, no invented facts/registration numbers).
 ```
 

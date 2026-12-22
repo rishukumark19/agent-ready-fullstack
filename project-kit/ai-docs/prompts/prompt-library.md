@@ -70,7 +70,7 @@ What I already know:
 - Needs payments: <yes / no / not sure>
 - Deadline and monthly budget: <...>
 
-Ask me the discovery questions in one batch, with a recommended default for each.
+Ask me the discovery questions in short readable rounds (8–10 max per round, blank line between each), with a recommended default for each.
 ```
 
 ## 2. Continue where the last session stopped
@@ -502,6 +502,6 @@ Do NOT write code. Brainstorm what a complete, production-ready version of this 
 - Backend & DB guarantees (concurrency locks, server-side pricing, test payments/mocked reminders locally, timezone/formats)
 - Matching blueprint(s), relevant guides (25-39), and regulated-sector or licensing flags
 
-Output ONE clean, copy-paste Phase 0 starter prompt inside a single code block telling the coding agent to read AGENTS.md + PLAYBOOK.md, run the matching blueprint and checklists, ask all Phase 0 discovery questions in one batch with sensible defaults, and wait for approval before coding.
+Output ONE clean, copy-paste Phase 0 starter prompt inside a single code block telling the coding agent to read AGENTS.md + PLAYBOOK.md, run the matching blueprint and checklists, ask Phase 0 discovery questions in short readable rounds (8–10 max per round, blank line between each, sensible defaults), and wait for approval before coding.
 Keep it crisp and bulleted. No invented facts or registration numbers.
 ```

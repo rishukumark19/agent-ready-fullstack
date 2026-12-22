@@ -32,7 +32,7 @@ Steps:
 
 1. Copy `ai-docs/templates/PROJECT_BRIEF.md` to `ai-docs/project/PROJECT_BRIEF.md` if it does not exist.
 2. Open `ai-docs/blueprints/README.md` and identify the matching site-type blueprint(s) (for example `booking-appointments.md`, `ecommerce-store.md`, `clinic-healthcare.md`). Combine two when hybrid.
-3. Ask the owner the discovery questions below in one batch. Offer a sensible default for each so the owner can answer quickly. Do not ask what you can decide yourself later.
+3. Ask the owner the discovery questions below **in short, readable rounds (8–10 questions max per round)** — if more apply, split into Round 1 (product, roles & business rules) and Round 2 (legal, stack, hosting & design). Leave a **blank line between every question**, keep each question + proposed default to **2 lines max**, and save full gap notes inside `PROJECT_BRIEF.md` instead of dumping a wall of text in chat. Do not ask what you can decide yourself later.
 4. Fill in the brief. Mark anything unknown as an explicit assumption.
 
 Discovery questions:
@@ -90,7 +90,7 @@ Steps:
 3. List every server entry point (pages, actions, route handlers, webhooks, scheduled jobs) with who may call it.
 4. List every third-party service, why it is needed, its free-tier limits, expected monthly cost, and whether the free tier allows commercial use.
 5. List every environment variable with its scope (server or public) and where it is set.
-6. Do a short threat review: what is valuable, who might attack, the five most likely abuses (for example scraping other users' data, fake payments, spam sign-ups, bill run-up) and the control for each.
+6. Do a short **adversarial threat review**: try to break your own design! List what is valuable, who might attack, and at least the five most likely failures or abuses (for example scraping/reading other users' data, fake or late payments, bot hold-locking/spam sign-ups, double-booking/overselling race conditions, careless staff mistakes, bill run-up) — and name the **exact** DB constraint, server check, or test that stops each one.
 7. Write `DESIGN.md`: colours, type scale, spacing, radius, component rules, motion rules.
 8. If replacing an existing site or inheriting a repo, document the migration/cutover plan, DNS/`MX` export, and 301 redirect map (`36-migrations-redesigns-and-takeovers.md`).
 9. Run `ai-docs/checklists/completeness.md` (Phase 2 pass). Break the work into vertical slices in `TASKS.md`. A slice is one user-visible capability end to end (database, server, UI, tests), covering both user-facing and admin/staff slices.
