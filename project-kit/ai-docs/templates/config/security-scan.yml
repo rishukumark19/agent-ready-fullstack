@@ -1,0 +1,38 @@
+# Starter GitHub Actions workflow: Trivy vulnerability, misconfig and secret scan.
+# Copy to .github/workflows/security.yml.
+#
+# BEFORE THIS WORKS:
+# 1. Replace <FULL_COMMIT_SHA> with the verified 40-character commit SHA for actions/checkout.
+# 2. Replace REPLACE_WITH_REVIEWED_DIGEST with the verified sha256 digest for the pinned Trivy image.
+# Note: --output /tmp/trivy.json stays inside the container so raw matched secret values
+# are never printed in CI logs. For debugging non-secret CVEs locally, run Trivy with --scanners vuln.
+# Scanning does NOT prove authorization or RLS correctness — keep db-contract.yml and e2e tests too.
+
+name: security
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:REPLACE_WITH_REVIEWED_DIGEST
+    steps:
+      - uses: actions/checkout@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          persist-credentials: false
+      - name: Scan checked-out source (exit code gate; no raw secrets printed)
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src:ro" \
+            "$TRIVY_IMAGE" fs --scanners vuln,misconfig,secret \
+            --exit-code 1 --severity HIGH,CRITICAL --format json \
+            --output /tmp/trivy.json /src

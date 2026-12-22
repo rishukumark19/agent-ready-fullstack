@@ -1,0 +1,58 @@
+# Append these lines to the .gitignore the framework CLI generated.
+# Purpose: keep secrets, local agent state and machine-specific files out of git.
+
+# Environment files: ignore everything, keep only the example
+.env
+.env.*
+!.env.example
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Supabase local state
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+
+# Hosting CLIs
+.vercel/
+.wrangler/
+.dev.vars
+
+# Test and tooling output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+*.tsbuildinfo
+
+# Local AI agent settings and scratch files (shared settings stay committed)
+.claude/settings.local.json
+CLAUDE.local.md
+.cursor/mcp.json
+.aider*
+*.local.md
+
+# Database dumps and exports: these often contain personal data
+*.dump
+*.sql.gz
+backups/
+exports/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Editor and operating system
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+desktop.ini

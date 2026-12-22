@@ -1,0 +1,115 @@
+# Copy to .github/workflows/ci.yml
+#
+# BEFORE THIS WORKS:
+# 1. Replace every <FULL_COMMIT_SHA> with the full 40-character commit SHA of the release you want,
+#    taken from that action's own repository, and keep the version in the trailing comment.
+#    Tags can be moved; a SHA cannot. Dependabot (see dependabot.yml) keeps these up to date.
+# 2. Make sure package.json has the scripts: typecheck, lint, test, build, test:e2e,
+#    a "packageManager" field, and that .nvmrc pins the Node version.
+# 3. Check each action's current README for its inputs; this file is a pattern, not a guarantee.
+#
+# Security notes:
+# - Workflow permissions are read-only. Raise them per job only when a job needs more.
+# - Never interpolate ${{ github.event.* }} values into a run: script.
+# - Do not use pull_request_target here.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Build-time placeholders for PUBLIC variables only. Never put a real secret here.
+      # Secrets a job truly needs come from ${{ secrets.NAME }} on that step.
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - name: Checkout
+        uses: actions/checkout@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@<FULL_COMMIT_SHA> # vX.Y.Z
+
+      - name: Set up Node
+        uses: actions/setup-node@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Unit and integration tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Dependency audit
+        run: pnpm audit --audit-level high
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    needs: check
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - name: Checkout
+        uses: actions/checkout@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@<FULL_COMMIT_SHA> # vX.Y.Z
+
+      - name: Set up Node
+        uses: actions/setup-node@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run end-to-end tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+# Optional additions once the basics are green:
+# - A secret-scan job (for example gitleaks) over the pull request commits.
+# - A local database for integration tests (Supabase CLI: supabase start, then supabase db reset).
+# - Lighthouse CI against the preview URL with performance budgets.
+# - A separate, manually approved workflow that applies database migrations to production.

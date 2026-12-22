@@ -1,0 +1,35 @@
+# Copy to .github/dependabot.yml
+# Opens grouped update pull requests weekly. Security updates are separate and immediate
+# (enable "Dependabot security updates" in the repository settings).
+# Check the current Dependabot options reference before relying on any key here.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    # Wait a few days before proposing a brand-new release, to reduce exposure to
+    # compromised versions that are caught and unpublished quickly.
+    cooldown:
+      default-days: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(ci)"

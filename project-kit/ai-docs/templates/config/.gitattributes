@@ -1,0 +1,28 @@
+# Copy to the project root as ".gitattributes".
+# Normalizes line endings so Windows and Linux machines produce the same files.
+* text=auto eol=lf
+
+# Windows scripts keep Windows line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files are never converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.webm binary
+*.zip binary
+
+# Lockfiles: do not show huge diffs in pull requests.
+pnpm-lock.yaml linguist-generated=true -diff

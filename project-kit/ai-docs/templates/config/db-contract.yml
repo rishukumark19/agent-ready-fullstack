@@ -1,0 +1,41 @@
+# Starter GitHub Actions workflow: local Supabase DB reset + pgTAP contract tests.
+# Copy to .github/workflows/db-contract.yml.
+#
+# BEFORE THIS WORKS:
+# 1. Replace every <FULL_COMMIT_SHA> with the verified 40-character commit SHA
+#    from that action's own repository (keep the version in a trailing comment).
+# 2. Add `supabase` to devDependencies (or install pinned CLI) and keep `.nvmrc`
+#    and `"packageManager"` in package.json aligned with ci.yml.
+# Never use pull_request_target to check out untrusted PR code.
+
+name: db-contract
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@<FULL_COMMIT_SHA> # vX.Y.Z
+
+      - uses: actions/setup-node@<FULL_COMMIT_SHA> # vX.Y.Z
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec supabase start > "$RUNNER_TEMP/supabase-start.log" 2>&1
+      - run: pnpm exec supabase db reset --local
+      - run: pnpm exec supabase test db
+      - if: always()
+        run: pnpm exec supabase stop --no-backup
