@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>Stop shipping half-baked, insecure AI apps.</strong><br/>
-  A drop-in operating system for Claude Code, Cursor, GitHub Copilot, Codex &amp; Antigravity — taking any project from an empty folder to a secure, tested, production-ready launch.
+  <strong>Everything AI coding agents need to build complete, production-ready apps.</strong><br/>
+  From discovery, specs, UI &amp; admin panels to database, payments, security, tests, CI/CD, launch &amp; handover — works with Claude Code, Cursor, Copilot, Codex &amp; Antigravity.
 </p>
 
 <p align="center">
