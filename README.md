@@ -254,11 +254,9 @@ powershell -ExecutionPolicy Bypass -File ".\Test-ClientExport.ps1" -Path "C:\pro
 </details>
 
 <details>
-<summary><strong>Suggested models (optional — cloud &amp; local)</strong></summary>
+<summary><strong>Suggested models by phase (optional)</strong></summary>
 
 Purely a suggestion based on December 2026 benchmarks — the kit works with any model you prefer.
-
-**Cloud models (matched by Playbook phase):**
 
 | Phase | Suggested models | Why |
 | --- | --- | --- |
@@ -266,14 +264,6 @@ Purely a suggestion based on December 2026 benchmarks — the kit works with any
 | **Phases 3–5** (Setup, UI, CRUD slices, tests) | Claude Sonnet 5.5, GPT-6.1/6.2 Sol, or Gemini 4 Neon / Carbon | Fast, cost-efficient daily drivers once `SPEC.md` and `TASKS.md` are locked |
 | **Phase 4 & 6 reviews** (auth/RLS, payments, security) | Switch to a **different** model family than the author | Avoids shared blind spots when running `code-review.md` and `security.md` |
 | **Small repetitive tasks / copy** | DeepSeek-V4 Flash or your tool's fast/lite tier | Low cost for boilerplate and simple tests |
-
-**Local models (Ollama / LM Studio — pick by VRAM, use `Q4_K_M` quant):**
-
-| VRAM | Good fit | Best role |
-| --- | --- | --- |
-| **8 GB VRAM** | **Qwen3-Coder ~7B–8B** (fast) or **GPT-OSS-20B / Qwen3-Coder-30B-A3B** (partially offloaded to RAM, slower) | Great for UI tweaks, single-file slices, docs & unit tests; pair with a cloud model for Phase 0–2 architecture & Phase 6 security review |
-| **16–24 GB VRAM** | **Qwen3.8-27B**, **Qwen3-Coder-30B-A3B**, or **Devstral** | Sweet spot for strong local multi-file coding & tool-calling |
-| **48–64 GB+ VRAM / Unified** | **Qwen3-Coder-Next** or **DeepSeek-V4 Flash** | Large context repos running fully locally |
 
 </details>
 
