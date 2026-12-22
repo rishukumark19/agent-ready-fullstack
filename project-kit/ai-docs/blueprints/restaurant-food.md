@@ -26,7 +26,7 @@ Dine-in restaurants, cafes, bakeries, sweet shops, cloud kitchens, catering busi
 - **Realtime order alerts** (Supabase Realtime or polling + audio chime with user-gesture unlock) so kitchen never misses a paid order; alert owner if an order stays unaccepted > 3 min.
 - **FSSAI & CCPA compliance:** display 14-digit FSSAI license number in footer, digital menu and printed receipts/invoices. No mandatory default service charge (`38-sector-rules-and-regulated-industries.md`).
 - **Menu speed on mobile 4G:** fast HTML menu (NEVER force users to download a 15 MB PDF menu just to read prices!).
-- **Allergens & food photos:** accurate veg/non-veg icons (green/brown dot standard in India), allergen notices, licensed/real food photos.
+- **Allergens & food photos:** accurate FSSAI Labelling & Display Regulations 2020 symbols (**green filled circle in green square** for veg; **brown filled triangle in brown square** for non-veg, including **egg**, with optional `"Contains Egg"` text when egg is the only non-veg ingredient — the old 2011 brown circle was replaced for color-blind accessibility!), allergen notices, licensed/real food photos.
 - **Third-party links vs direct:** link Swiggy/Zomato honestly if client uses them; direct WhatsApp ordering (`wa.me`) is a great lean v1 alternative before building custom delivery dispatch!
 
 ## Key guides to open
